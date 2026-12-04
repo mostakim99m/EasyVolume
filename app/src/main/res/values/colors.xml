@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="clay_bg">#FFE4E8EE</color>
+    <color name="ic_launcher_background">#FFE4E8EE</color>
+    <!-- widget -->
+    <color name="w_bg">#FFE4E8EE</color>
+    <color name="w_btn">#FFF5F7FA</color>
+    <color name="w_btn_edge">#FFCDD2DA</color>
+    <color name="w_icon">#FF2E3440</color>
+    <color name="w_op">#FF3A47C8</color>
+    <color name="w_ripple">#333A47C8</color>
+    <!-- launcher icon -->
+    <color name="i_key">#FFF7F9FC</color>
+    <color name="i_body">#FF2E3440</color>
+    <color name="i_accent">#FF3A47C8</color>
+</resources>

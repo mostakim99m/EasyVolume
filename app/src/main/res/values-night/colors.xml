@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="clay_bg">#FF23272F</color>
+    <color name="ic_launcher_background">#FF23272F</color>
+    <color name="w_bg">#FF23272F</color>
+    <color name="w_btn">#FF31363F</color>
+    <color name="w_btn_edge">#FF181B20</color>
+    <color name="w_icon">#FFE5E9F0</color>
+    <color name="w_op">#FF9AA6FF</color>
+    <color name="w_ripple">#339AA6FF</color>
+    <color name="i_key">#FF31363F</color>
+    <color name="i_body">#FFE5E9F0</color>
+    <color name="i_accent">#FF9AA6FF</color>
+</resources>

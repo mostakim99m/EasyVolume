@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:padding="6dp">
+
+    <ImageButton
+        android:id="@+id/btn_down"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="6dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_btn_bg"
+        android:contentDescription="@string/vol_down"
+        android:scaleType="center"
+        android:src="@drawable/ic_vol_down" />
+
+    <ImageButton
+        android:id="@+id/btn_open"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="6dp"
+        android:layout_weight="0.7"
+        android:background="@drawable/widget_btn_flat"
+        android:contentDescription="@string/open_app"
+        android:scaleType="center"
+        android:src="@drawable/ic_speaker" />
+
+    <ImageButton
+        android:id="@+id/btn_up"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/widget_btn_bg"
+        android:contentDescription="@string/vol_up"
+        android:scaleType="center"
+        android:src="@drawable/ic_vol_up" />
+</LinearLayout>

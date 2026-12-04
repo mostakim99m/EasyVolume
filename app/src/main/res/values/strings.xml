@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EasyVolume</string>
+    <string name="widget_name">Volume buttons</string>
+    <string name="widget_desc">Turn the volume up or down right from your home screen</string>
+    <string name="tile_up">Volume +</string>
+    <string name="tile_down">Volume −</string>
+    <string name="vol_up">Volume up</string>
+    <string name="vol_down">Volume down</string>
+    <string name="open_app">Open EasyVolume</string>
+</resources>
