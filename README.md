@@ -13,7 +13,7 @@ Change your phone's volume from the screen — handy when the volume buttons are
 
 ## Install
 
-1. Download the latest `EasyVolume.apk` from **[Releases](https://github.com/mostakim99m/EasyVolume/releases/latest)**.
+1. Download the latest `EasyVolume-x.y.z.apk` from **[Releases](https://github.com/mostakim99m/EasyVolume/releases/latest)**.
 2. Open it on your phone and allow *Install unknown apps* when asked. New versions install over the old one.
 
 ## Building
