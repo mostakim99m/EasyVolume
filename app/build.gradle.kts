@@ -12,9 +12,11 @@ android {
         applicationId = "com.easyvolume.app"
         minSdk = 26
         targetSdk = 35
-        // GitHub Actions-এ প্রতিটা build-এ versionCode নিজে থেকে বাড়ে, তাই update ঠিকমতো install হয়
-        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
-        versionName = "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        // Every CI build gets a higher versionCode, so updates install over the old app.
+        // +7: the repo was recreated, and the last build of the old repo was 7.
+        val build = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0) + 7
+        versionCode = build
+        versionName = "1.0.$build"
     }
 
     // Always the same key, so new builds install over the old app. Never change it.
