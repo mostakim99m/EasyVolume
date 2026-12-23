@@ -187,7 +187,17 @@ fun EasyVolumeApp() {
                 color = p.sub, fontSize = 13.sp, lineHeight = 19.sp,
             )
         }
-        Spacer(Modifier.height(8.dp))
+        // About
+        val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
+        Column(
+            Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Text("EasyVolume", color = p.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text("Version $version", color = p.sub, fontSize = 13.sp)
+            Text("Developed by Mostakim Alam", color = p.sub, fontSize = 13.sp)
+        }
     }
 }
 

@@ -16,7 +16,7 @@ android {
         // +7: the repo was recreated, and the last build of the old repo was 7.
         val build = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0) + 7
         versionCode = build
-        versionName = "1.0.$build"
+        versionName = "1.1"
     }
 
     // Always the same key, so new builds install over the old app. Never change it.
