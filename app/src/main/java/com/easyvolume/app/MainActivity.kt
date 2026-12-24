@@ -1,5 +1,8 @@
 package com.easyvolume.app
 
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.draw.clip
+import com.easyvolume.app.ui.softDrop
 import android.app.StatusBarManager
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -194,9 +197,46 @@ fun EasyVolumeApp() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text("EasyVolume", color = p.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-            Text("Version $version", color = p.sub, fontSize = 13.sp)
+            Text("EasyVolume $version", color = p.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             Text("Developed by Mostakim Alam", color = p.sub, fontSize = 13.sp)
+        }
+    }
+    FirstRunAbout(p)
+}
+
+/** Shown once, the first time the app opens: what it is, its version and who made it. */
+@Composable
+private fun FirstRunAbout(p: Palette) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("about", Context.MODE_PRIVATE) }
+    var show by remember { mutableStateOf(!prefs.getBoolean("shown", false)) }
+    if (!show) return
+    val close = { prefs.edit().putBoolean("shown", true).apply(); show = false }
+    val icon = remember {
+        val d = context.packageManager.getApplicationIcon(context.packageName)
+        val b = android.graphics.Bitmap.createBitmap(192, 192, android.graphics.Bitmap.Config.ARGB_8888)
+        d.setBounds(0, 0, 192, 192); d.draw(android.graphics.Canvas(b))
+        b.asImageBitmap()
+    }
+    val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
+    androidx.compose.ui.window.Dialog(onDismissRequest = close) {
+        Column(
+            Modifier
+                .padding(16.dp)
+                .softDrop(28.dp, p.bg)
+                .padding(26.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            androidx.compose.foundation.Image(icon, null, Modifier.size(72.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp)))
+            Text("EasyVolume", color = p.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 14.dp))
+            Text("Version $version", color = p.sub, fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp))
+            Text(
+                "Change the volume from the screen, a widget or a quick-settings tile. Handy when the volume buttons are broken.",
+                color = p.text, fontSize = 15.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier.padding(top = 16.dp),
+            )
+            Text("Developed by Mostakim Alam", color = p.sub, fontSize = 13.sp, modifier = Modifier.padding(top = 16.dp))
+            WideButton("Get started", p, Modifier.padding(top = 20.dp).fillMaxWidth(), close)
         }
     }
 }
